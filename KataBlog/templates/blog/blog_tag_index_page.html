@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% load wagtailcore_tags %}
+
+{% block content %}
+    <h1>Статьи с тегом: {{ tag }}</h1>
+    <ul>
+        {% for post in blogpages %}
+            {% with post=post.specific %}
+                <li><a href="{% pageurl post %}">{{ post.title }}</a></li>
+            {% endwith %}
+        {% empty %}
+            <li>Нет статей с этим тегом.</li>
+        {% endfor %}
+    </ul>
+    <p><a href="{{ page.get_parent.url }}">← Назад к блогу</a></p>
+{% endblock %}

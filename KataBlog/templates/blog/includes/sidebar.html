@@ -1,0 +1,40 @@
+{% load wagtailcore_tags %}
+<button class="sidebar-toggle" aria-label="Открыть меню" onclick="document.body.classList.toggle('sidebar-open')">
+    ☰
+</button>
+
+<aside class="blog-sidebar">
+    <div class="sidebar-header">
+        <span>Навигация</span>
+        <button class="sidebar-close" aria-label="Закрыть меню" onclick="document.body.classList.remove('sidebar-open')">✕</button>
+    </div>
+
+    <div class="sidebar-widget">
+        <h3>Последние статьи</h3>
+        <ul class="sidebar-list">
+            {% for post in latest_posts %}
+                <li>
+                    <a href="{% pageurl post %}">{{ post.title }}</a>
+                    <span class="sidebar-date">{{ post.date }}</span>
+                </li>
+            {% empty %}
+                <li>Пока нет статей.</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    {% if tags %}
+        <div class="sidebar-widget">
+            <h3>Теги</h3>
+            <div class="tag-cloud">
+                {% for tag_name, count in tags %}
+                    <a href="{% slugurl 'tags' %}?tag={{ tag_name }}" class="tag-pill">
+                        {{ tag_name }} <span class="tag-count">{{ count }}</span>
+                    </a>
+                {% endfor %}
+            </div>
+        </div>
+    {% endif %}
+</aside>
+
+<div class="sidebar-overlay" onclick="document.body.classList.remove('sidebar-open')"></div>

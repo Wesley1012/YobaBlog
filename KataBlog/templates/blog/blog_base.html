@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% load blog_tags %}
+
+{% block content %}
+    {% blog_sidebar %}
+    <div class="blog-layout">
+        <main class="blog-main">
+            {% block blog_content %}{% endblock %}
+        </main>
+    </div>
+{% endblock %}

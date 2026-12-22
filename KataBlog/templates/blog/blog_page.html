@@ -1,0 +1,49 @@
+{% extends "blog/blog_base.html" %}
+{% load wagtailcore_tags wagtailimages_tags %}
+
+{% block body_class %}template-blogpage{% endblock %}
+
+{% block blog_content %}
+    <h1>{{ page.title }}</h1>
+    <p class="meta">{{ page.date }}</p>
+
+    {% if page.main_image %}
+        {% image page.main_image width-500 %}
+    {% endif %}
+
+    <div class="intro">{{ page.intro }}</div>
+
+    {{ page.body|richtext }}
+
+    {% if page.tags.all.count %}
+        <div class="tags">
+            <h3>Теги:</h3>
+            {% for tag in page.tags.all %}
+                <a href="{% slugurl 'tags' %}?tag={{ tag }}">
+                    <button type="button">{{ tag }}</button>
+                </a>
+            {% endfor %}
+        </div>
+    {% endif %}
+    {% with related=page.get_related_posts %}
+        {% if related %}
+            <section class="related-posts">
+                <h3>Похожие статьи</h3>
+                <div class="related-grid">
+                    {% for post in related %}
+                        <article class="related-card">
+                            <a href="{% pageurl post %}">
+                                {% if post.main_image %}
+                                    {% image post.main_image fill-300x180 as img %}
+                                    <img src="{{ img.url }}" alt="{{ img.alt }}" class="related-image">
+                                {% endif %}
+                                <h4>{{ post.title }}</h4>
+                            </a>
+                            <p class="meta">{{ post.date }}</p>
+                        </article>
+                    {% endfor %}
+                </div>
+            </section>
+        {% endif %}
+    {% endwith %}
+{% endblock %}

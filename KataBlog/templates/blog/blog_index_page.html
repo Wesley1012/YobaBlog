@@ -1,0 +1,84 @@
+{% extends "blog/blog_base.html" %}
+{% load wagtailcore_tags wagtailimages_tags %}
+
+{% block body_class %}template-blogindexpage{% endblock %}
+
+{% block blog_content %}
+    <div class="gradient-bg"></div>
+
+    {# ---------- HERO ---------- #}
+    <section class="blog-hero">
+        {% if page.cover_image %}
+            {% image page.cover_image fill-1920x800 as hero_img %}
+            <img src="{{ hero_img.url }}" alt="{{ hero_img.alt }}" class="blog-hero-bg">
+        {% endif %}
+        <div class="blog-hero-overlay"></div>
+        <div class="blog-hero-content">
+            <h1 class="blog-hero-title">{{ page.hero_title|default:page.title }}</h1>
+            {% if page.hero_subtitle %}
+                <p class="blog-hero-subtitle">{{ page.hero_subtitle }}</p>
+            {% endif %}
+            {% if page.cta_text and page.cta_link %}
+                <a href="{{ page.cta_link }}" class="blog-hero-cta">{{ page.cta_text }}</a>
+            {% endif %}
+        </div>
+    </section>
+
+    {# ---------- О БЛОГЕ / ИНТРО ---------- #}
+    {% if page.intro %}
+        <section class="blog-intro-block">
+            <div class="blog-intro-text">{{ page.intro|richtext }}</div>
+        </section>
+    {% endif %}
+
+    {# ---------- СЕТКА СТАТЕЙ ---------- #}
+    <section class="blog-grid-section">
+        <div class="blog-grid">
+            {% for post in blogpages %}
+                {% with post=post.specific %}
+                    <article class="blog-card">
+                        <a href="{% pageurl post %}" class="blog-card-link">
+                            {% if post.main_image %}
+                                {% image post.main_image fill-600x400 as img %}
+                                <img src="{{ img.url }}" alt="{{ img.alt }}" class="blog-card-image">
+                            {% endif %}
+                            <div class="blog-card-body">
+                                <h2 class="blog-card-title">{{ post.title }}</h2>
+                                <p class="blog-card-meta">{{ post.date }}</p>
+                                <p class="blog-card-intro">{{ post.intro }}</p>
+                            </div>
+                        </a>
+                    </article>
+                {% endwith %}
+            {% empty %}
+                <p>Пока нет статей.</p>
+            {% endfor %}
+        </div>
+
+        {% if blogpages.has_other_pages %}
+            <nav class="pagination">
+                {% if blogpages.has_previous %}
+                    <a href="?page={{ blogpages.previous_page_number }}">← Назад</a>
+                {% endif %}
+                <span>Страница {{ blogpages.number }} из {{ blogpages.paginator.num_pages }}</span>
+                {% if blogpages.has_next %}
+                    <a href="?page={{ blogpages.next_page_number }}">Вперёд →</a>
+                {% endif %}
+            </nav>
+        {% endif %}
+    </section>
+
+    {# ---------- ФОРМА ПОДПИСКИ ---------- #}
+    <section class="blog-subscribe">
+        <div class="blog-subscribe-inner">
+            <h2>Хочешь наебнуть вялого за воротник?</h2>
+            <p>Цифры урони — и попиздим сука!.</p>
+            <form method="post" action="" class="subscribe-form">
+                {% csrf_token %}
+                <input type="tel" name="tel" placeholder="Ваш номер" required>
+                <button type="submit">Отправить</button>
+            </form>
+        </div>
+    </section>
+
+{% endblock %}

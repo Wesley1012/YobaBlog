@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% load wagtailcore_tags %}
+
+{% block content %}
+    <h1>Поиск</h1>
+    <form action="{% url 'search' %}" method="get">
+        <input type="text" name="query" value="{{ search_query }}">
+        <button type="submit">Найти</button>
+    </form>
+
+    {% if search_results %}
+        <p>Найдено результатов: {{ search_results.paginator.count }}</p>
+        <ul>
+            {% for result in search_results %}
+                <li>
+                    <a href="{% pageurl result %}">{{ result.title }}</a>
+                    {% if result.search_description %}
+                        <p>{{ result.search_description }}</p>
+                    {% endif %}
+                </li>
+            {% endfor %}
+        </ul>
+    {% elif search_query %}
+        <p>По запросу «{{ search_query }}» ничего не найдено.</p>
+    {% endif %}
+{% endblock %}

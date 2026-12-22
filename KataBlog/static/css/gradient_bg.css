@@ -1,0 +1,53 @@
+/* ================= АНИМИРОВАННЫЙ ГРАДИЕНТНЫЙ ФОН ================= */
+.gradient-bg {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+    background: #0b0c10;
+}
+
+.gradient-bg::before,
+.gradient-bg::after {
+    content: "";
+    position: absolute;
+    inset: -30%;
+    background:
+        radial-gradient(
+            ellipse at 20% 30%,
+            rgba(138, 43, 226, 0.8) 0%,
+            rgba(138, 43, 226, 0) 60%
+        ),
+        radial-gradient(
+            ellipse at 80% 20%,
+            rgba(0, 212, 255, 0.7) 0%,
+            rgba(0, 212, 255, 0) 55%
+        ),
+        radial-gradient(
+            ellipse at 50% 85%,
+            rgba(255, 64, 129, 0.6) 0%,
+            rgba(255, 64, 129, 0) 60%
+        );
+    filter: blur(40px);
+    animation: gradientFloat 18s ease-in-out infinite alternate;
+}
+
+.gradient-bg::after {
+    inset: -40%;
+    animation-duration: 26s;
+    animation-direction: alternate-reverse;
+    opacity: 0.75;
+}
+
+@keyframes gradientFloat {
+    0% {
+        transform: translate3d(-4%, -2%, 0) scale(1);
+    }
+    50% {
+        transform: translate3d(3%, 4%, 0) scale(1.08);
+    }
+    100% {
+        transform: translate3d(6%, -3%, 0) scale(1);
+    }
+}
